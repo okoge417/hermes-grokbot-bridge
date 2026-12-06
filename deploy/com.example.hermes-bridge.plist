@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.hermes-bridge</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/path/to/hermes-grokbot-bridge/run.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/path/to/hermes-grokbot-bridge</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>/path/to/hermes-grokbot-bridge/logs/bridge.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/hermes-grokbot-bridge/logs/bridge.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- Make sure the `hermes` CLI is on PATH for the launchd job -->
+    <key>PATH</key>
+    <string>/path/to/hermes/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+</dict>
+</plist>
