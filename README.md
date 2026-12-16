@@ -129,6 +129,31 @@ This keeps Grok Bot from polling, and the bridge's 900 s per-job limit and 3-job
 - Tested against the Hermes CLI flags used in `hermes_bridge/server.py`; other Hermes versions may differ.
 - No test suite yet beyond manual MCP calls.
 
+## Use case: short-video production
+
+Grok Bot and Hermes can share creative production work, not only server administration. On 2026-12-16, Grok Bot directed an anime-style short-video pipeline, and Hermes did the heavy local work on a shared Mac mini (Apple M2, 16 GB) through this bridge.
+
+**Why it matters.** Grok Bot confirms the brief, chooses the steps and checks the results. Hermes runs the local compute: installing and running a music model, and stitching clips with ffmpeg. Resource limits, time windows, output locations and cleanup are applied as part of the job.
+
+### Flow
+
+1. Grok Bot asks about the goal and confirms the specification.
+2. It prepares a reference sheet for an original test character and generates clips with Grok Imagine image-to-video, passing one combined sheet as a character reference rather than as the first frame.
+3. It checks the clips for identity consistency.
+4. Through the bridge, Hermes stitches the clips with ffmpeg and generates 5 background tracks of about 60 seconds with a locally installed music model.
+5. Grok Bot checks the audio: duration, clipping, loudness (-16 LUFS / -1 dBTP) and silence breaks. The requested silence breaks were missing, so it cut them in post and kept the unedited versions.
+6. Status checks ran in a separate Hermes session, so they did not queue behind the long job.
+
+### Guardrails and measured results
+
+- One track at a time, with memory and swap checked after each.
+- Free memory never dropped below 31%; swap peaked at 1.16 GB of 2 GB.
+- Heavy-use hours were avoided, with an automatic stop before 22:50 JST.
+- Output stayed apart from other projects' folders, and the model service was stopped afterward.
+- About 4 minutes per track; all 5 ran from 18:50 to 19:14 JST.
+
+The music was generated locally with an open music model. Check the model's license before using generated audio publicly or commercially.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
