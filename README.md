@@ -1,10 +1,17 @@
 # hermes-grokbot-bridge
 
+[日本語版 README](README.ja.md)
+
 A small MCP server that lets **Grok Bot drive a self-hosted [Hermes](https://github.com/NousResearch/hermes-agent) agent** over a private tunnel.
 
 Grok Bot connects to the bridge as an MCP connector (streamable HTTP). It can hand a self-contained instruction to Hermes, come back later, and collect the result. The bridge runs on the machine where Hermes lives, binds to localhost only, and exposes exactly four fixed-shape tools. There is no generic shell tool.
 
-> Built and used day-to-day to run Hermes housekeeping jobs from Grok Bot while away from the machine.
+State a goal to Grok Bot. It handles planning, judgment, verification, and packaging a working flow as a reusable skill, and it delegates local compute and ongoing remote work to self-hosted Hermes over this private MCP bridge.
+
+Two production workflows already run this way:
+
+- **Autonomous remote operations.** Housekeeping, health and backup verification, and read-only checks while away from the machine.
+- **Creative production orchestration.** Grok Bot directs the brief, character consistency checks, and audio QA, while Hermes runs local ffmpeg stitching and BGM generation with a locally installed open music model on a shared 16 GB Mac mini.
 
 ## Architecture
 
@@ -118,6 +125,15 @@ hermes_result(job_id="3f9c1a7b20de")
 > Dispatch this to Hermes now, then schedule a one-off routine in 15 minutes that calls `hermes_result` for that job id and tells me the outcome.
 
 This keeps Grok Bot from polling, and the bridge's 900 s per-job limit and 3-job cap keep runaway work bounded.
+
+## Operational patterns learned in production
+
+These practices kept remote Hermes work reliable:
+
+- **Fresh session per task.** Start a dedicated session name for each task instead of appending endlessly to one long session. Context stays small, and token and bridge cost stay under control.
+- **Separate status-check session.** Run quick health or progress checks in a separate session so they never queue behind a long-running job.
+- **Bounded prompts and fire-and-collect.** Name the exact target files and commands, keep the tool-call budget bounded (around 20 calls), and dispatch with `wait_seconds=0`. Collect the outcome later with a one-off scheduled `hermes_result` check instead of polling.
+- **Reusable skills from proven runs.** Once a multi-step flow works end-to-end, such as the short-video pipeline, package it as a reusable skill so later runs skip trial-and-error.
 
 ## Limitations
 
