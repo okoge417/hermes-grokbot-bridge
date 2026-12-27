@@ -13,6 +13,8 @@ Two production workflows already run this way:
 - **Autonomous remote operations.** Housekeeping, health and backup verification, and read-only checks while away from the machine.
 - **Creative production orchestration.** Grok Bot directs the brief, character consistency checks, and audio QA, while Hermes runs local ffmpeg stitching and BGM generation with a locally installed open music model on a shared 16 GB Mac mini.
 
+**Direction.** An ongoing focus is a simpler creative instruction interface across video, manga and comics, design, games, and other mediums. The human-facing side stays as simple as possible: focused questions and clear choices, so a creator's exact intent is reproduced faithfully without wrestling with complex prompt engineering. Grok Bot guides that interaction; behind it, disciplined data organization and prompt optimization do the rest, and Hermes runs local generation and processing. The broader goal is to help people with genuine creative talent, who have not been able to express it because of technical barriers, time, or other constraints, bring their work into the light.
+
 ## Architecture
 
 ```mermaid
